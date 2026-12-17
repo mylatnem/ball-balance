@@ -1,0 +1,23 @@
+# 舵机与串口配置；在硬件标定完成前保持 false，避免误动作
+servo:
+  enabled: true            # 已换回 180° 位置舵机，启用中心 PID
+  port: COM16               # ESP32 实际 COM 口，按设备管理器修改
+  baud: 115200
+  pwm_frequency_hz: 50
+
+  # 舵机角度范围（与固件 src/main.cpp 顶部常量保持一致）
+  center_x_deg: 90.0
+  center_y_deg: 90.0
+  min_x_deg: 60.0
+  max_x_deg: 110.0
+  min_y_deg: 70.0
+  max_y_deg: 130.0
+
+  # 板角(度) -> 舵机角(度) 的临时线性映射；
+  # 差动机构真正映射需要后续 5x5 标定后替换！先用于 dry-run 看方向和大小。
+  board_to_servo_x: 1.0
+  board_to_servo_y: 1.0
+  sign_x: -1               # 前面 360 测试时确认 X 方向反了
+  sign_y: 1
+
+  timeout_ms: 1000          # 固件在 1 秒无新命令时回中

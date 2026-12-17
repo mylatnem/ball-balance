@@ -1,0 +1,34 @@
+# USB 相机（WebCamera 32e6:9221）当前实测：最高 30 fps，640x480 可用
+camera:
+  device: 0            # 按你本机 OpenCV 枚举为准；若打开内置 ASUS 改成 1
+  backend: CAP_DSHOW
+  width: 640
+  height: 480
+  fps: 30
+  fourcc: YUYV
+  buffer_size: 1
+  exposure_mode_manual: true
+  exposure: -7              # DirectShow: log2(秒)，-7 ≈ 7.8 ms（-6 本次设置返回 False，先用已验证的 -7）
+  gain: 0                   # 先保持 0；仍暗优先加灯
+  auto_wb: 0
+  wb_temperature: 5000
+  brightness: 18            # 画面暗时调高
+  contrast: 40              # 已按当前灯光实测调整
+  sharpness: 5
+
+# 银色反光不锈钢球检测（优先 Hough 圆检测，阈值轮廓兜底）
+ball:
+  radius_mm: 9.0
+  radius_min_factor: 0.55
+  radius_max_factor: 1.6
+  hough_dp: 1.2
+  hough_param1: 80
+  hough_param2: 20          # 暗图误检多，先 20；配合位置门限和背景差分使用
+  bg_diff_threshold: 10     # 背景差分阈值，找不到球时调低，误检多时调高
+  min_dist_px: 40
+  search_radius_px: 500     # 允许从板边/抛入位置捕获球；仍受板面掩膜限制
+  blur_ksize: 5
+  threshold: [60, 255]
+  min_area_px: 80
+  max_area_px: 2000
+  min_circularity: 0.6

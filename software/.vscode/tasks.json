@@ -1,0 +1,41 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "环境检查",
+            "type": "shell",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "args": ["scripts\\check_env.py"],
+            "group": { "kind": "test", "isDefault": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "相机测试",
+            "type": "shell",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "args": ["scripts\\camera_test.py"],
+            "problemMatcher": []
+        },
+        {
+            "label": "拍棋盘格",
+            "type": "shell",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "args": ["scripts\\capture_chessboard.py"],
+            "problemMatcher": []
+        },
+        {
+            "label": "标定内参",
+            "type": "shell",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "args": ["scripts\\calibrate_intrinsic.py"],
+            "problemMatcher": []
+        },
+        {
+            "label": "标定单应",
+            "type": "shell",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "args": ["scripts\\homography.py"],
+            "problemMatcher": []
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+# 板面和标定配置（数值按你的实物量过后修改）
+plate:
+  width_mm: 300
+  height_mm: 300
+
+calibration:
+  board_pattern: [8, 6]     # 棋盘格内角点：列 8，行 6（横 9 方格、竖 7 方格）
+  square_mm: 28.0           # 实测方格边长 28 mm
+  camera_height_mm: 280.0   # 镜头到板面的距离（实测后填准）
+  ball_radius_mm: 9.0       # Ø18 mm 球
+
+# 普通棋盘格单应标定：
+# 把同一块棋盘格平放在板面上，棋盘中心对准板中心；如果没对准，填偏移量（mm）
+homography:
+  board_offset_mm: [0.0, 0.0]

@@ -1,0 +1,19 @@
+# Python virtualenv / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# PlatformIO build output
+software/firmware/.pio/
+
+# Local calibration photos / generated images
+software/data/calib/*.png
+software/data/homography/*.png
+software/data/logs/
+software/out/*.npz
+software/out/*.png
+
+# OS files
+Thumbs.db
+.DS_Store

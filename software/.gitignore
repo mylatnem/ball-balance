@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+
+# 不要提交相机照片和标定输出
+data/calib/*.png
+data/homography/*.png
+data/logs/
+out/*.npz
+out/*.png
